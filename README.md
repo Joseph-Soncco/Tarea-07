@@ -1,68 +1,117 @@
-# CodeIgniter 4 Application Starter
+# Sistema de Gestión de Usuarios
 
-## What is CodeIgniter?
+Sistema básico de gestión de usuarios con CodeIgniter 4, incluyendo registro, login, perfil de usuario y gestión de avatares.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## 📋 Requisitos
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+- PHP 7.4 o superior
+- MySQL/MariaDB
+- Composer
+- Servidor web (Apache/Nginx) o XAMPP
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## 🚀 Instalación
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+### 1. Clonar el repositorio
+```bash
+git clone [URL_DEL_REPOSITORIO]
+cd anime
+```
 
-## Installation & updates
+### 2. Instalar dependencias
+```bash
+composer install
+```
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+### 3. Configurar la base de datos
+Crear la base de datos `anime` en MySQL y editar el archivo `app/Config/Database.php`:
+```php
+'hostname' => 'localhost',
+'database' => 'anime',
+'username' => 'root',
+'password' => '',
+```
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+### 4. Ejecutar migraciones
+```bash
+php spark migrate
+```
 
-## Setup
+### 5. Ejecutar seeders (datos de prueba)
+```bash
+php spark db:seed
+```
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+### 6. Acceder al sistema
+El sistema estará disponible en tu host virtual configurado (ej: `http://anime.test`)
 
-## Important Change with index.php
+## 👤 Credenciales de Prueba
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+**Administrador:**
+- Usuario: `admin`
+- Contraseña: `Admin789*`
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+**Usuario Normal:**
+- Usuario: `joseph`
+- Contraseña: `User789*`
 
-**Please** read the user guide for a better explanation of how CI4 works!
+## 🎯 Funcionalidades
 
-## Repository Management
+### ✅ Registro de Usuarios
+- Formulario de registro con campos obligatorios
+- Subida opcional de avatar
+- Validación de usuario único
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+### ✅ Login/Logout
+- Autenticación con usuario y contraseña
+- Gestión de sesiones
+- Redirección según nivel de acceso
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+### ✅ Perfil de Usuario
+- Visualización de información personal
+- Cambio de avatar con vista previa
+- Eliminación de avatar
 
-## Server Requirements
+### ✅ Dashboard
+- Pantalla de bienvenida personalizada
+- Información del usuario logueado
+- Navegación a perfil
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+## 📁 Estructura del Proyecto
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+```
+app/
+├── Controllers/
+│   └── UsuarioController.php    # Controlador principal
+├── Models/
+│   └── Usuario.php              # Modelo de usuario
+├── Views/
+│   └── usuarios/
+│       ├── login.php            # Vista de login
+│       ├── registro.php         # Vista de registro
+│       ├── bienvenida.php       # Vista de dashboard
+│       └── perfil.php           # Vista de perfil
+├── Database/
+│   ├── Migrations/
+│   │   └── TUsuarios.php        # Migración de tabla usuarios
+│   └── Seeds/
+│       └── SUsuarios.php         # Datos de prueba
+└── Config/
+    └── Routes.php               # Rutas de la aplicación
+```
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+## 🗄️ Base de Datos
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+### Tabla: usuarios
+- `id` - ID único del usuario
+- `apellidos` - Apellidos del usuario
+- `nombres` - Nombres del usuario
+- `nomusuario` - Nombre de usuario (único)
+- `claveacceso` - Contraseña encriptada
+- `nivelacceso` - Nivel de acceso (ADMIN/USER)
+- `avatar` - Ruta del archivo de avatar
+- `create_at` - Fecha de creación
+- `update_at` - Fecha de última actualización
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+
+---
+**Desarrollado con ❤️ usando CodeIgniter 4**
